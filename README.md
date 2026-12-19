@@ -1,73 +1,41 @@
 # Blockwave Replay
 
-Research tooling for reproducible blockchain execution, with public framing for related Blockwave components.
+Research tooling for reproducible blockchain execution.
 
-Pin a transaction → Re-execute it → Verify the outcome.
+**Public demonstration** of pinning, replaying, and verifying blockchain execution outcomes, with framing for related Blockwave research components.
 
-Applicable to payment, remittance, and other financial execution scenarios in synthetic or test environments.
-
-## What it does
-
-- Pins execution inputs and expected results
-- Replays transactions on a forked EVM environment (Anvil)
-- Compares critical outcomes (status, event logs, amounts, participants)
-- Produces structured diff reports
-
-## Blockwave Components (Public Framing)
-
-| Component | Focus | In this repo |
-|-----------|-------|--------------|
-| **Rethium** | Execution reproducibility & assurance | Core replay implementation |
-| **BlockCore** | Recording & tracing execution | Pin providers + samples |
-| **Areth** | Intelligence & analysis | Research templates & docs |
-| **SoftFlow** | Execution flow research | Conceptual docs |
-| **Blockwave** | Overall research module | Framing docs |
-
-## What it is not
-
-- Not a production consensus client
-- Not a mainnet settlement system
-- Not a wallet or payment processor
-
-## Quick Start
+## Quick demonstration
 
 ```bash
 git clone https://github.com/minikwave/blockwave-replay
 cd blockwave-replay
 npm install
-
-# Start local fork
 npm run anvil:up
-
-# Run sample (USDC transfer)
+# After replacing sample hashes:
 npm run sample:usdc
 ```
 
+## What you can inspect
+
+- Core replay interfaces and EVM adapter
+- Payment/remittance-oriented samples
+- Structured diff reports
+- Public research framing (Blockwave, Areth, BlockCore, SoftFlow)
+- Experiment templates
+
 ## Documentation
 
-- [Blockwave overview](docs/blockwave.md)
-- [Areth (analysis)](docs/areth.md)
-- [BlockCore (recording)](docs/blockcore.md)
-- [SoftFlow (flows)](docs/softflow.md)
-- [Concepts (Rethium vs Areth)](docs/concepts.md)
-- [Scope](docs/scope.md)
+- [Public overview](docs/overview.md)
+- [Blockwave](docs/blockwave.md)
+- [Areth](docs/areth.md)
+- [BlockCore](docs/blockcore.md)
+- [SoftFlow](docs/softflow.md)
+- [Concepts](docs/concepts.md)
 - [Research templates](research/README.md)
 
-## Samples
+## Status
 
-| Sample | Description |
-|--------|-------------|
-| `usdc-transfer` | Stablecoin transfer event verification |
-| `simple-payment` | Payment contract call verification |
-
-## Integration
-
-The core interfaces (`PinProvider`, `ReplayProvider`, `DiffProvider`) are designed to be used independently.
-Private systems can implement their own providers while reusing the verification and reporting logic.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Research tooling. Samples contain placeholders until real transactions are pinned. Not a production settlement system.
 
 ## License
 

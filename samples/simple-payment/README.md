@@ -1,8 +1,16 @@
 # Simple Payment Replay Sample
 
-Demonstrates verification of a payment-related contract call.
+Demonstrates verification of a payment-related call.
 
-Replace the placeholder with a real transaction using `pin-from-tx`.
+## Current state
+
+Placeholder. Generate from a real transaction:
+
+```bash
+npm run pin-from-tx -- 0x<payment-tx-hash> samples/simple-payment
+```
+
+## Run
 
 ```bash
 npm run sample:payment

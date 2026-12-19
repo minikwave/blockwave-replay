@@ -1,14 +1,21 @@
 # USDC Transfer Replay Sample
 
-This sample demonstrates verification of a stablecoin (USDC) transfer transaction.
+Demonstrates verification of a stablecoin transfer.
 
-## Setup
+## Current state
 
-Replace the placeholder hash with a real USDC transfer:
+Placeholder hash. Replace before running:
 
 ```bash
 npm run pin-from-tx -- 0x<real-usdc-transfer-hash> samples/usdc-transfer
 ```
+
+## What is verified
+
+- Transaction status (success/reverted)
+- Transfer event address
+- Topics (event signature, from, to)
+- Data (amount)
 
 ## Run
 
@@ -17,6 +24,4 @@ npm run anvil:up
 npm run sample:usdc
 ```
 
-Verifies:
-- Transaction success
-- Transfer event (address, topics, data)
+Critical mismatches fail the process (exit code 1).
