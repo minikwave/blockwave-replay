@@ -1,0 +1,13 @@
+{
+  "version": "rethium-replay-v0.1.0",
+  "chainId": "1",
+  "target": {
+    "type": "transaction",
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "receipt": {
+    "status": "success",
+    "gasUsed": "85000",
+    "logs": []
+  }
+}

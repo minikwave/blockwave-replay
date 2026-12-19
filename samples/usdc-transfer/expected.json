@@ -1,0 +1,21 @@
+{
+  "version": "rethium-replay-v0.1.0",
+  "chainId": "1",
+  "target": {
+    "type": "transaction",
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "receipt": {
+    "status": "success",
+    "gasUsed": "65000",
+    "logs": [
+      {
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+        ],
+        "data": "0x"
+      }
+    ]
+  }
+}
