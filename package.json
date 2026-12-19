@@ -10,7 +10,8 @@
     "sample:payment": "tsx scripts/run-sample.ts samples/simple-payment",
     "sample:all": "tsx scripts/run-batch.ts",
     "reverify": "tsx scripts/reverify.ts",
-    "pin-from-tx": "tsx scripts/pin-from-tx.ts"
+    "pin-from-tx": "tsx scripts/pin-from-tx.ts",
+    "verify:softpay": "tsx integrations/verify-softpay.ts"
   },
   "dependencies": {
     "viem": "^2.21.0"
