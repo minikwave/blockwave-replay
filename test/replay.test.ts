@@ -7,6 +7,7 @@ import { SyntheticReplayProvider } from '../core/synthetic.ts';
 import { DefaultDiffProvider } from '../core/diff.ts';
 import { PinPipeline } from '../integrations/pin-pipeline.ts';
 import { deliverDecision } from '../integrations/softagent-inbox.ts';
+import { createReviewEnvelope } from '../integrations/review-envelope.ts';
 import { diffToPolicy, softPayToReplay } from '../integrations/softpay-adapter.ts';
 import { executeReplay } from '../adapters/evm/executor.ts';
 
@@ -20,6 +21,32 @@ const pin = {input, expected, id:'demo', pinnedAt:input.config.timestamp};
 const actual = await provider.replay(pin);
 const compare = new DefaultDiffProvider();
 const diff = compare.compare(expected, actual);
+
+const scope = {tenantId:'tenant_demo', event:'review_demo', revision:1};
+test('review envelope carries scoped comparison evidence without authority or raw logs', () => {
+  const event = createReviewEnvelope(scope, receipt, ledger, diff);
+  assert.equal(event.schema,'blockwave.replay.review.v1');
+  assert.equal(event.signal,'PASSED');
+  assert.deepEqual(event.ledger, {status:'matched', entryId:ledger.entryId});
+  assert.deepEqual(event.diff,{matched:true,differences:[]});
+  assert.equal(event.executionId, receipt.executionId);
+  assert.equal(event.txHash, receipt.txHash);
+  assert.deepEqual(createReviewEnvelope(scope,receipt,ledger,diff),event);
+  for (const key of ['logs','action','capture','expected']) assert.equal(Object.hasOwn(event,key),false);
+  const warned = createReviewEnvelope(scope, receipt, ledger,
+    compare.compare({...expected, stateRoot:'0x01'}, actual));
+  assert.equal(warned.signal,'NEEDS_ATTENTION');
+  assert.deepEqual(warned.diff?.differences,[{severity:'warning'}]);
+});
+
+test('review scope, ledger and replay are independently required', () => {
+  for (const patch of [{tenantId:''},{event:' '},{revision:0},{revision:1.5}])
+    assert.throws(() => createReviewEnvelope({...scope,...patch}, receipt, ledger, diff));
+  assert.throws(() => createReviewEnvelope(scope, {...receipt,executionId:undefined}, ledger, diff));
+  assert.equal(createReviewEnvelope(scope,receipt,undefined,diff).signal,'NEEDS_ATTENTION');
+  assert.equal(createReviewEnvelope(scope,receipt,ledger).signal,'NEEDS_ATTENTION');
+  assert.equal(createReviewEnvelope(scope,receipt,{...ledger,logs:[]},diff).signal,'FAILED');
+});
 
 test('replay has independent inputs, ignores the expected receipt', async () => {
   assert.equal(diff.matched, true);
