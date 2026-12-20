@@ -1,12 +1,30 @@
 {
-  "version": "rethium-replay-v0.1.0",
-  "chainId": "1",
+  "version": "synthetic-v1",
+  "chainId": "31337",
   "target": {
     "type": "transaction",
-    "hash": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
   },
   "config": {
-    "forkBlockNumber": 21000000,
-    "description": "Placeholder payment — replace with real transaction"
+    "source": "synthetic",
+    "sender": "0x1111111111111111111111111111111111111111",
+    "transactionIndex": 1,
+    "blockNumber": 42,
+    "timestamp": "2026-12-20T00:00:00.000Z",
+    "openingBalanceMinor": 2000000,
+    "transactions": [
+      {
+        "hash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x4444444444444444444444444444444444444444",
+        "amountMinor": "500000"
+      },
+      {
+        "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x2222222222222222222222222222222222222222",
+        "amountMinor": "1000000"
+      }
+    ]
   }
 }

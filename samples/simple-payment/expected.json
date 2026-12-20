@@ -1,13 +1,20 @@
 {
-  "version": "rethium-replay-v0.1.0",
-  "chainId": "1",
+  "version": "synthetic-v1",
+  "chainId": "31337",
   "target": {
     "type": "transaction",
-    "hash": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
   },
+  "context": {
+    "sender": "0x1111111111111111111111111111111111111111",
+    "transactionIndex": 1,
+    "blockNumber": 42,
+    "timestamp": "2026-12-20T00:00:00.000Z"
+  },
+  "executedAt": "2026-12-20T00:00:00.000Z",
   "receipt": {
     "status": "success",
-    "gasUsed": "85000",
+    "gasUsed": "21000",
     "logs": []
   }
 }

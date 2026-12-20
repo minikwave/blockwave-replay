@@ -1,6 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
-import { PinProvider, PinnedExecution, ExecutionInput, ExecutionResult } from './types';
+import type { PinProvider, PinnedExecution, ExecutionInput, ExecutionResult } from './types.ts';
 
 export class FilePinProvider implements PinProvider {
   constructor(private baseDir: string) {}

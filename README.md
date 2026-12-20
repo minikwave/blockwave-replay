@@ -9,10 +9,9 @@ Research tooling for reproducible blockchain execution.
 ```bash
 git clone https://github.com/minikwave/blockwave-replay
 cd blockwave-replay
-npm install
-npm run anvil:up
-# After replacing sample hashes:
-npm run sample:usdc
+npm ci --ignore-scripts
+npm test
+npm run sample:all
 ```
 
 ## What you can inspect
@@ -35,7 +34,9 @@ npm run sample:usdc
 
 ## Status
 
-Research tooling. Samples contain placeholders until real transactions are pinned. Not a production settlement system.
+Use Node 22.14 or later with TypeScript transform support. The default suite is offline. Two deterministic models simulate debits and event logs. They do not run contracts, send transactions or prove settlement. A difference or warning makes the sample command fail.
+
+For a private research node, see [the trace workflow](docs/overview.md). For ledger decisions and the local SoftAgent reference consumer, see [the integration contract](integrations/README.md). Legacy pins without sender, block, transaction position and timestamp must be regenerated.
 
 ## License
 

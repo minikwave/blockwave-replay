@@ -1,19 +1,25 @@
 {
-  "id": "rcpt_example_001",
-  "executionId": "exec_example_001",
-  "chainId": "1",
-  "txHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "id": "rcpt_demo",
+  "executionId": "exec_demo",
+  "chainId": "31337",
+  "txHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "context": {
+    "sender": "0x1111111111111111111111111111111111111111",
+    "transactionIndex": 1,
+    "blockNumber": 42,
+    "timestamp": "2026-12-20T00:00:00.000Z"
+  },
   "status": "success",
-  "version": "softpay-replay-v0.1",
-  "forkBlockNumber": 21000000,
   "gasUsed": "65000",
   "logs": [
     {
-      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "address": "0x3333333333333333333333333333333333333333",
       "topics": [
-        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x0000000000000000000000001111111111111111111111111111111111111111",
+        "0x0000000000000000000000002222222222222222222222222222222222222222"
       ],
-      "data": "0x"
+      "data": "0x00000000000000000000000000000000000000000000000000000000000f4240"
     }
   ]
 }

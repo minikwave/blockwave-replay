@@ -1,7 +1,8 @@
-import { FilePinProvider } from '../core/pin-file';
-import { DefaultDiffProvider } from '../core/diff';
-import { EvmReplayProvider } from '../adapters/evm';
-import { BlockwaveReplay } from '../core';
+import { FilePinProvider } from '../core/pin-file.ts';
+import { DefaultDiffProvider } from '../core/diff.ts';
+import { EvmReplayProvider } from '../adapters/evm/index.ts';
+import { SyntheticReplayProvider } from '../core/synthetic.ts';
+import { BlockwaveReplay } from '../core/index.ts';
 
 async function main() {
   const pinId = process.argv[2];
@@ -12,9 +13,10 @@ async function main() {
 
   const pinProvider = new FilePinProvider('./.pins');
   const diffProvider = new DefaultDiffProvider();
-  const replayProvider = new EvmReplayProvider({
+  const pin = await pinProvider.get(pinId);
+  const replayProvider = pin?.input.config?.source === 'synthetic' ? new SyntheticReplayProvider() : new EvmReplayProvider({
     rpcUrl: process.env.RPC_URL || 'http://127.0.0.1:8545',
-    chainId: 1,
+    chainId: Number(pin?.input.chainId),
   });
 
   const core = new BlockwaveReplay(pinProvider, replayProvider, diffProvider);
@@ -26,7 +28,7 @@ async function main() {
   }
 
   console.log(diffProvider.toReport(result));
-  process.exit(result.matched ? 0 : 1);
+  process.exit(result.matched && !result.differences.length ? 0 : 1);
 }
 
 main();

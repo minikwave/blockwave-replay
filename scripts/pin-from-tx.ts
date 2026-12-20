@@ -11,29 +11,36 @@ async function main() {
     process.exit(1);
   }
 
+  if (!process.env.RPC_URL) throw new Error('Set RPC_URL to an authorized research node');
   const client = createPublicClient({
     chain: mainnet,
-    transport: http(process.env.RPC_URL || 'https://eth.llamarpc.com'),
+    transport: http(process.env.RPC_URL),
   });
 
   const receipt = await client.getTransactionReceipt({ hash: txHash as `0x${string}` });
-  const block = await client.getBlock({ blockNumber: receipt.blockNumber });
+  const block = await client.getBlock({ blockHash: receipt.blockHash });
+  const chainId = String(await client.getChainId());
+  const context = {
+    sender: receipt.from.toLowerCase(), timestamp: new Date(Number(block.timestamp) * 1000).toISOString(),
+    blockNumber: Number(block.number), transactionIndex: receipt.transactionIndex,
+  };
 
   const input = {
     version: 'rethium-replay-v0.1.0',
-    chainId: '1',
+    chainId,
     target: { type: 'transaction', hash: txHash },
     config: {
       forkBlockNumber: Number(block.number) - 1,
+      ...context,
       description: `Pinned from ${txHash}`,
     },
   };
 
   const expected = {
     version: 'rethium-replay-v0.1.0',
-    chainId: '1',
+    chainId,
     target: { type: 'transaction', hash: txHash },
-    stateRoot: block.stateRoot,
+    context,
     receipt: {
       status: receipt.status === 'success' ? 'success' : 'reverted',
       gasUsed: receipt.gasUsed.toString(),
