@@ -4,9 +4,10 @@ import { diffToPolicy, type SoftPayReceipt, type LedgerResult } from './softpay-
 import { PinPipeline } from './pin-pipeline.ts';
 import { deliverDecision } from './softagent-inbox.ts';
 import { DefaultDiffProvider } from '../core/diff.ts';
+import { createReviewEnvelope } from './review-envelope.ts';
 
-const [receiptPath, ledgerPath] = process.argv.slice(2);
-if (!receiptPath) throw new Error('Usage: npm run verify:softpay -- receipt.json [ledger.json]');
+const [receiptPath, ledgerPath, scopePath] = process.argv.slice(2);
+if (!receiptPath) throw new Error('Usage: npm run verify:softpay -- receipt.json [ledger.json [scope.json]]');
 if (ledgerPath && await fs.realpath(ledgerPath) === await fs.realpath(receiptPath)) {
   throw new Error('An independent ledger export is required');
 }
@@ -29,6 +30,12 @@ if (verified?.crossCheck.ledgerMatch && receipt.status === 'success') {
   }
 }
 const decision = diffToPolicy(receipt, diff, verified?.crossCheck);
-const ack = await deliverDecision('./.pins-private/inbox', decision);
-console.log(JSON.stringify({decision, ack}));
+if (scopePath) {
+  const scope = JSON.parse(await fs.readFile(scopePath, 'utf8'));
+  const review = createReviewEnvelope(scope, receipt, ledger, diff);
+  console.log(JSON.stringify(review));
+} else {
+  const ack = await deliverDecision('./.pins-private/inbox', decision);
+  console.log(JSON.stringify({decision, ack}));
+}
 process.exitCode = decision.signal === 'PASSED' ? 0 : decision.signal === 'FAILED' ? 1 : 2;
