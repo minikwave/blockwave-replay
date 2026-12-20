@@ -1,9 +1,30 @@
-import { DiffProvider, DiffResult, ExecutionResult, DiffOptions } from './types';
+import type { DiffProvider, DiffResult, ExecutionResult, DiffOptions } from './types.ts';
 import fs from 'fs/promises';
 
 export class DefaultDiffProvider implements DiffProvider {
   compare(expected: ExecutionResult, actual: ExecutionResult, options: DiffOptions = {}): DiffResult {
     const differences: DiffResult['differences'] = [];
+    function check(field: string, exp: unknown, act: unknown) {
+      if (exp !== act || exp === undefined) {
+        differences.push({ field, expected: exp, actual: act, severity: 'critical' });
+      }
+    }
+    check('chainId', expected.chainId, actual.chainId);
+    check('target.type', expected.target.type, actual.target.type);
+    check('target.hash', expected.target.hash, actual.target.hash);
+    if (expected.context) {
+      for (const key of ['sender', 'blockNumber', 'transactionIndex', 'timestamp'] as const) {
+        check('context.' + key, expected.context[key], actual.context?.[key]);
+      }
+    }
+    if (!expected.receipt || !actual.receipt || expected.receipt.status === 'pending') {
+      differences.push({ field: 'receipt.final', expected: 'final', actual: 'unknown', severity: 'critical' });
+    }
+    if (expected.receipt?.gasUsed && expected.receipt.gasUsed !== '0' &&
+      expected.receipt.gasUsed !== actual.receipt?.gasUsed) {
+      differences.push({field: 'receipt.gasUsed', expected: expected.receipt.gasUsed,
+        actual: actual.receipt?.gasUsed, severity: 'warning'});
+    }
 
     if (expected.receipt?.status !== actual.receipt?.status) {
       differences.push({
@@ -59,7 +80,7 @@ export class DefaultDiffProvider implements DiffProvider {
       }
     }
 
-    if (expected.stateRoot && actual.stateRoot && expected.stateRoot !== actual.stateRoot) {
+    if (expected.stateRoot && expected.stateRoot !== actual.stateRoot) {
       differences.push({
         field: 'stateRoot',
         expected: expected.stateRoot,
@@ -74,15 +95,15 @@ export class DefaultDiffProvider implements DiffProvider {
       matched,
       differences,
       summary: matched
-        ? 'Execution reproduced successfully'
+        ? differences.length ? 'Review replay warnings' : 'Execution reproduced successfully'
         : `Found ${differences.filter(d => d.severity === 'critical').length} critical difference(s)`,
     };
   }
 
   toReport(diff: DiffResult): string {
-    if (diff.matched) return '✅ ' + diff.summary;
+    if (diff.matched && !diff.differences.length) return '✅ ' + diff.summary;
 
-    let report = `❌ ${diff.summary}\n\n`;
+    let report = `${diff.matched ? '⚠️' : '❌'} ${diff.summary}\n\n`;
     for (const d of diff.differences) {
       report += `- [${d.severity}] ${d.field}\n`;
       report += `  expected: ${JSON.stringify(d.expected)}\n`;

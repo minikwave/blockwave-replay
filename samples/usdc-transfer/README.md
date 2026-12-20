@@ -1,27 +1,3 @@
-# USDC Transfer Replay Sample
+# Synthetic token transfer
 
-Demonstrates verification of a stablecoin transfer.
-
-## Current state
-
-Placeholder hash. Replace before running:
-
-```bash
-npm run pin-from-tx -- 0x<real-usdc-transfer-hash> samples/usdc-transfer
-```
-
-## What is verified
-
-- Transaction status (success/reverted)
-- Transfer event address
-- Topics (event signature, from, to)
-- Data (amount)
-
-## Run
-
-```bash
-npm run anvil:up
-npm run sample:usdc
-```
-
-Critical mismatches fail the process (exit code 1).
+Run `npm run sample:usdc`. The fixture pins an opening balance, one preceding debit, sender, timestamp, block and transaction position. All identifiers and amounts are synthetic. The local model computes the outcome independently of expected.json. Gas values are illustrative constants. This does not execute a contract or query a chain.

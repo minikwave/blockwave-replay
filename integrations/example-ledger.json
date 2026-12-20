@@ -1,0 +1,19 @@
+{
+  "entryId": "entry_demo",
+  "source": "ledger",
+  "receiptId": "rcpt_demo",
+  "chainId": "31337",
+  "txHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "success",
+  "logs": [
+    {
+      "address": "0x3333333333333333333333333333333333333333",
+      "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x0000000000000000000000001111111111111111111111111111111111111111",
+        "0x0000000000000000000000002222222222222222222222222222222222222222"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000000000000f4240"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 node_modules/
 .pins/
+.pins-private/
 samples/**/last-report.md
 .env
 *.log

@@ -1,4 +1,4 @@
-import { PinProvider, ReplayProvider, DiffProvider, ExecutionInput, ExecutionResult, DiffResult, PinnedExecution } from './types';
+import type { PinProvider, ReplayProvider, DiffProvider, ExecutionInput, ExecutionResult, DiffResult } from './types.ts';
 
 export class BlockwaveReplay {
   constructor(
@@ -22,4 +22,4 @@ export class BlockwaveReplay {
   }
 }
 
-export * from './types';
+export type * from './types.ts';

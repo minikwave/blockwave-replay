@@ -3,22 +3,21 @@
   "version": "0.1.0",
   "description": "Research tooling for reproducible blockchain execution",
   "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
   "scripts": {
     "anvil:up": "docker compose up -d anvil",
     "anvil:down": "docker compose down",
-    "sample:usdc": "tsx scripts/run-sample.ts samples/usdc-transfer",
-    "sample:payment": "tsx scripts/run-sample.ts samples/simple-payment",
-    "sample:all": "tsx scripts/run-batch.ts",
-    "reverify": "tsx scripts/reverify.ts",
-    "pin-from-tx": "tsx scripts/pin-from-tx.ts",
-    "verify:softpay": "tsx integrations/verify-softpay.ts"
+    "test": "node --experimental-transform-types --test test/replay.test.ts",
+    "sample:usdc": "node --experimental-transform-types scripts/run-sample.ts samples/usdc-transfer",
+    "sample:payment": "node --experimental-transform-types scripts/run-sample.ts samples/simple-payment",
+    "sample:all": "node --experimental-transform-types scripts/run-batch.ts",
+    "reverify": "node --experimental-transform-types scripts/reverify.ts",
+    "pin-from-tx": "node --experimental-transform-types scripts/pin-from-tx.ts",
+    "verify:softpay": "node --experimental-transform-types integrations/verify-softpay.ts"
   },
   "dependencies": {
-    "viem": "^2.21.0"
-  },
-  "devDependencies": {
-    "tsx": "^4.19.0",
-    "typescript": "^5.6.0",
-    "@types/node": "^22.0.0"
+    "viem": "2.58.2"
   }
 }

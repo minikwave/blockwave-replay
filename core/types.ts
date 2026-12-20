@@ -13,8 +13,9 @@ export interface ExecutionResult {
   chainId: string;
   target: ExecutionInput['target'];
   stateRoot?: string;
+  context?: { sender: string; transactionIndex: number; blockNumber: number; timestamp: string };
   receipt?: {
-    status: 'success' | 'reverted';
+    status: 'success' | 'reverted' | 'pending';
     gasUsed: string;
     logs: Array<{
       address: string;

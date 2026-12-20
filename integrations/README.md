@@ -1,19 +1,19 @@
-# Private Integration Foundations (P0)
+# Receipt, ledger and replay decisions
 
-Practical building blocks for connecting Blockwave Replay to internal systems.
+Run `npm test` for offline scenarios. Each uses an independent ledger fixture, a synthetic replay and a local SoftAgent-style file inbox. Neither private service is contacted.
 
-These modules are designed for **private deployment**. They contain no secrets and read configuration from the environment.
+```sh
+npm run verify:softpay -- integrations/example-receipt.json
+```
 
-## Components
+The example deliberately supplies no ledger. Expect exit 2 and a hold event in `.pins-private/inbox`. In a private research environment supply a second path to a trusted ledger export shaped like `example-ledger.json`, set INTERNAL_RPC_URL to a node that supports transaction tracing and set CHAIN_ID. The example files are synthetic. A file format cannot authenticate ledger provenance. The operator must ensure that the ledger connector is trusted and separate from the receipt producer.
 
-| Module | Purpose |
-|--------|---------|
-| `InternalReplayProvider` | Replay against an internal/private RPC or fork |
-| `SoftPayAdapter` | Map SoftPay receipts to Replay inputs + policy signals |
-| `pin-pipeline` | Collect transactions and cross-check expected results |
+| Evidence | Signal | Local consumer | Exit |
+| --- | --- | --- | --- |
+| Reverted transaction, ledger mismatch or critical replay difference | FAILED | block | 1 |
+| Pending, timeout, missing ledger, missing replay or warnings | NEEDS_ATTENTION | hold_for_review | 2 |
+| Successful receipt, independent matching record and clean replay | PASSED | record | 0 |
 
-## Usage principle
+A ledger entry must identify a distinct entry ID, receipt ID, chain, hash, status and ordered event logs. Legacy pins with a boolean alone cannot pass. Check the same transaction again when evidence is delayed. Do not initiate another payment.
 
-- Public repo provides interfaces and reference implementations
-- Private environments supply RPC URLs, receipt sources, and policy handlers
-- Critical diffs surface as `FAILED` or `NEEDS_ATTENTION`
+The sample inbox records each receipt/signal/reason once and acknowledges duplicates without repeating side effects. It is a reference consumer, not proof of delivery to any live SoftAgent deployment. Serialize processing for a receipt in this file-based example. Use durable idempotency and trusted input channels in a production integration. The signal records a comparison only. It cannot establish finality or authorize settlement.

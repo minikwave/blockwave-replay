@@ -1,36 +1,24 @@
 name: Replay Samples
-
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   replay:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-
-      - name: Start Anvil
-        run: |
-          docker compose up -d anvil
-          for i in {1..30}; do
-            docker compose exec anvil cast block-number --rpc-url http://127.0.0.1:8545 && break
-            sleep 2
-          done
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
-
-      - name: Install
-        run: npm ci
-
-      - name: Run all samples
-        run: npm run sample:all
-        continue-on-error: true
-
+          node-version: 22.14.0
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run sample:all
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
